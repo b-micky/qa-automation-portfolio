@@ -21,3 +21,14 @@ test('Contact Form has Name field', async ({ page }) => {
   await expect(nameField).toBeVisible();
   await expect(nameField).toBeEditable();
 });
+
+test('shows required-field errors on empty submit', async ({ page }) => {
+    const contactSection = page.locator('#contact');
+  // Click Submit without inputting data into any fields.
+  await contactSection.getByRole('button', { name: 'Submit' }).click();
+  await expect(contactSection.getByText('Subject may not be blank')).toBeVisible();
+  await expect(contactSection.getByText('Phone may not be blank')).toBeVisible();
+  await expect(contactSection.getByText('Name may not be blank')).toBeVisible();
+  await expect(contactSection.getByText('Message may not be blank')).toBeVisible();
+  await expect(contactSection.getByText('Email may not be blank')).toBeVisible();
+});
