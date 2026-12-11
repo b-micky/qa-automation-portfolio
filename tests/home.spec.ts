@@ -1,4 +1,5 @@
 import { HomePage } from '../pages/HomePage';
+import { ReservationPage } from '../pages/ReservationPage';
 import { test, expect } from '@playwright/test';
 
     //Function for creating date strings that the date picker accepts
@@ -56,7 +57,7 @@ test('booking happy path', async ({ page }) => {
     console.log(checkinText, checkoutText);
 
 //Select the check in and check out dates
-    const bookingSection = page.locator('#booking');
+    const bookingSection = homePage.bookingForm;
     const checkinInput = bookingSection.locator('.col-md-6').filter({hasText: 'Check In'}).getByRole('textbox');
     const checkoutInput = bookingSection.locator('.col-md-6').filter({hasText: 'Check Out'}).getByRole('textbox');
     await checkinInput.fill(checkinText);
@@ -67,7 +68,7 @@ test('booking happy path', async ({ page }) => {
     await expect(checkoutInput).toHaveValue(checkoutText);
 
 //Check availability for the selected dates then select whichever room is first available
-  const roomsSection = page.locator('#rooms');
+  const roomsSection = homePage.roomsSection;
   const responsePromise = page.waitForResponse(response =>
   response.url().includes('/ui-api/room') && response.status() === 200
     );
@@ -75,19 +76,13 @@ test('booking happy path', async ({ page }) => {
   await responsePromise;
   await roomsSection.getByRole('link', { name: 'Book now' }).first().click();
   await expect(page).toHaveURL(/reservation/);
+  const reservationPage = new ReservationPage(page);
   await page.getByRole('button', { name: 'Reserve Now' }).click();
-  const firstnameInput = page.getByRole('textbox', { name: 'Firstname' })
-  const lastnameInput = page.getByRole('textbox', { name: 'Lastname' })
-  const phoneInput = page.getByRole('textbox', { name: 'Phone' })
-  const emailInput = page.getByRole('textbox', { name: 'Email' })
-  await expect(firstnameInput).toBeVisible();
-  await expect(lastnameInput).toBeVisible();
-  await expect(phoneInput).toBeVisible();
-  await expect(emailInput).toBeVisible();
-  await firstnameInput.fill('firstnameTest');
-  await lastnameInput.fill('lastnameTest');
-  await phoneInput.fill('555-555-5554');
-  await emailInput.fill('test@example.com');
+  await expect(reservationPage.firstnameInput).toBeVisible();
+  await expect(reservationPage.lastnameInput).toBeVisible();
+  await expect(reservationPage.phoneInput).toBeVisible();
+  await expect(reservationPage.emailInput).toBeVisible();
+  await reservationPage.fillGuestDetails('firstnameTest', 'lastnameTest', '555-555-5554', 'test@example.com');
   await page.getByRole('button', { name: 'Reserve Now' }).click();
   await expect(page.getByRole('heading', { name: 'Booking Confirmed' })).toBeVisible();
 });
