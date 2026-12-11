@@ -54,35 +54,24 @@ test('booking happy path', async ({ page }) => {
     checkoutDate.setDate(checkoutDate.getDate() + 3);
     const checkinText = formatDate(checkinDate);
     const checkoutText = formatDate(checkoutDate);
-    console.log(checkinText, checkoutText);
 
 //Select the check in and check out dates
-    const bookingSection = homePage.bookingForm;
-    const checkinInput = bookingSection.locator('.col-md-6').filter({hasText: 'Check In'}).getByRole('textbox');
-    const checkoutInput = bookingSection.locator('.col-md-6').filter({hasText: 'Check Out'}).getByRole('textbox');
-    await checkinInput.fill(checkinText);
-    await checkinInput.press('Escape');
-    await expect(checkinInput).toHaveValue(checkinText);
-    await checkoutInput.fill(checkoutText);
-    await checkoutInput.press('Escape');
-    await expect(checkoutInput).toHaveValue(checkoutText);
+    await homePage.enterDates(checkinText, checkoutText);
+    await expect(homePage.checkinInput).toHaveValue(checkinText);
+    await expect(homePage.checkoutInput).toHaveValue(checkoutText);
 
 //Check availability for the selected dates then select whichever room is first available
   const roomsSection = homePage.roomsSection;
-  const responsePromise = page.waitForResponse(response =>
-  response.url().includes('/ui-api/room') && response.status() === 200
-    );
-  await bookingSection.getByRole('button', { name: 'Check Availability' }).click();
-  await responsePromise;
+  await homePage.checkAvailability();
   await roomsSection.getByRole('link', { name: 'Book now' }).first().click();
   await expect(page).toHaveURL(/reservation/);
   const reservationPage = new ReservationPage(page);
-  await page.getByRole('button', { name: 'Reserve Now' }).click();
+  await reservationPage.reserveButton.click();
   await expect(reservationPage.firstnameInput).toBeVisible();
   await expect(reservationPage.lastnameInput).toBeVisible();
   await expect(reservationPage.phoneInput).toBeVisible();
   await expect(reservationPage.emailInput).toBeVisible();
   await reservationPage.fillGuestDetails('firstnameTest', 'lastnameTest', '555-555-5554', 'test@example.com');
-  await page.getByRole('button', { name: 'Reserve Now' }).click();
+  await reservationPage.reserveButton.click();
   await expect(page.getByRole('heading', { name: 'Booking Confirmed' })).toBeVisible();
 });
