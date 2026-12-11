@@ -1,3 +1,4 @@
+import { HomePage } from '../pages/HomePage';
 import { test, expect } from '@playwright/test';
 
     //Function for creating date strings that the date picker accepts
@@ -8,8 +9,10 @@ const year = date.getFullYear();
 return `${day}/${month}/${year}`;
 }
 
+let homePage: HomePage;
 test.beforeEach(async ({ page }) => {
-    await page.goto('https://automationintesting.online/');
+    homePage = new HomePage(page);
+    await homePage.goto();
 });
 
 test('has title', async ({ page }) => {
@@ -23,7 +26,7 @@ test('has Our Rooms heading', async ({ page }) => {
 });
 
 test('Contact Form has Name field', async ({ page }) => {
-    const contactSection = page.locator('#contact');
+    const contactSection = homePage.contactForm;
     const nameField = contactSection.getByTestId('ContactName');
   // Expect Contact Form has a "Name" field.
   await expect(nameField).toBeVisible();
@@ -31,7 +34,7 @@ test('Contact Form has Name field', async ({ page }) => {
 });
 
 test('shows required-field errors on empty submit', async ({ page }) => {
-    const contactSection = page.locator('#contact');
+    const contactSection = homePage.contactForm;
   // Click Submit without inputting data into any fields.
   await contactSection.getByRole('button', { name: 'Submit' }).click();
   await expect(contactSection.getByText('Subject may not be blank')).toBeVisible();
