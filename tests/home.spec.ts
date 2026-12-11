@@ -38,9 +38,12 @@ test('shows required-field errors on empty submit', async ({ page }) => {
   await expect(contactSection.getByText('Email may not be blank')).toBeVisible();
 });
 
-test('booking happy path', async ({ page }) => {
+test('booking happy path', async ({ page }, testInfo) => {
 // Calculate a random future check in date between 30 and 700 days in the future, then a check out date 3 days later
-  const { checkin, checkout } = randomStay(30, 700, 3);
+  const nights = 3;
+  const minDays = (30 + testInfo.parallelIndex * 60);
+  const maxDays = (minDays + 59 - nights);
+  const { checkin, checkout } = randomStay(minDays, maxDays, nights);
 
 //Select the check in and check out dates
     await homePage.enterDates(checkin, checkout);
