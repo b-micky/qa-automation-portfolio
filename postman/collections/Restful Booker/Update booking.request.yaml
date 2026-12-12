@@ -1,0 +1,58 @@
+$kind: http-request
+url: "{{baseUrl}}/booking/{{bookingId}}"
+method: PUT
+headers:
+  Accept: application/json
+  Cookie: token={{token}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstname\": \"QAPortfolio\",\r
+
+    \    \"lastname\": \"Tester\",\r
+
+    \    \"totalprice\": 200,\r
+
+    \    \"depositpaid\": true,\r
+
+    \    \"bookingdates\": {\r
+
+    \        \"checkin\": \"2027-01-10\",\r
+
+    \        \"checkout\": \"2027-01-12\"\r
+
+    \    },\r
+
+    \    \"additionalneeds\": \"Late checkout\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Update booking returns 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"totalprice equals 200\", () => {\r
+
+      \    const body = pm.response.json();\r
+
+      \    pm.expect(body.totalprice).to.be.eql(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"additionalneeds equals Late checkout\", () => {\r
+
+      \    const body = pm.response.json();\r
+
+      \    pm.expect(body.additionalneeds).to.be.eql(\"Late checkout\");\r
+
+      });"
+    language: text/javascript
+order: 7000

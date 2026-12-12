@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/booking"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Booking returns 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Body is an array\", () => {\r
+
+      \    const body = pm.response.json();\r
+
+      \    pm.expect(body).to.be.an(\"array\");\r
+
+      });\r
+
+      \r
+
+      const body = pm.response.json();\r
+
+      pm.collectionVariables.set(\"existingBookingId\", body[0].bookingid);"
+    language: text/javascript
+order: 1000

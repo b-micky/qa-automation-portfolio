@@ -1,0 +1,53 @@
+$kind: http-request
+url: "{{baseUrl}}/booking"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstname\": \"QAPortfolio\",\r
+
+    \    \"lastname\": \"Tester\",\r
+
+    \    \"totalprice\": 150,\r
+
+    \    \"depositpaid\": true,\r
+
+    \    \"bookingdates\": {\r
+
+    \        \"checkin\": \"2027-01-10\",\r
+
+    \        \"checkout\": \"2027-01-12\"\r
+
+    \    },\r
+
+    \    \"additionalneeds\": \"Breakfast\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Create booking returns 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      const body = pm.response.json();\r
+
+      pm.collectionVariables.set(\"bookingId\", body.bookingid);\r
+
+      \r
+
+      pm.test(\"firstname is QAPortfolio\", () => {\r
+
+      \    const body = pm.response.json();\r
+
+      \    pm.expect(body.booking.firstname).to.be.eql(\"QAPortfolio\");\r
+
+      });"
+    language: text/javascript
+order: 5000

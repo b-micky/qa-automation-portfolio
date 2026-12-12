@@ -1,0 +1,44 @@
+$kind: http-request
+url: "{{baseUrl}}/booking"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"lastname\": \"Tester\",\r
+
+    \    \"totalprice\": 150,\r
+
+    \    \"depositpaid\": true,\r
+
+    \    \"bookingdates\": {\r
+
+    \        \"checkin\": \"2027-01-10\",\r
+
+    \        \"checkout\": \"2027-01-12\"\r
+
+    \    },\r
+
+    \    \"additionalneeds\": \"Breakfast\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Create booking with missing firstname returns 500 (API
+      quirk)\", () => {\r
+
+      \    pm.response.to.have.status(500);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Internal Server Error is returned\", () => {\r
+
+      \    pm.expect(pm.response.text()).to.eql(\"Internal Server Error\");\r
+
+      });"
+    language: text/javascript
+order: 9000

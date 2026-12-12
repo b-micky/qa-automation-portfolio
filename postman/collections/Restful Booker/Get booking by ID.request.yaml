@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/booking/{{existingBookingId}}"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Booking returns 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"firstname is a string\", () => {\r
+
+      \    const body = pm.response.json();\r
+
+      \    pm.expect(body.firstname).to.be.a(\"string\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"bookingdates.checkin is a string\", () => {\r
+
+      \    const body = pm.response.json();\r
+
+      \    pm.expect(body.bookingdates.checkin).to.be.a(\"string\");\r
+
+      });"
+    language: text/javascript
+order: 2000

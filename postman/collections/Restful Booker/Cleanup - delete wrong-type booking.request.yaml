@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/booking/{{wrongTypeBookingId}}"
+method: DELETE
+headers:
+  Cookie: token={{token}}
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Delete returns 201 (API quirk)\", () => {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r\n"
+    language: text/javascript
+order: 14000

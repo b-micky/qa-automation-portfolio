@@ -1,0 +1,7 @@
+$kind: collection
+variables:
+  baseUrl: "https://restful-booker.herokuapp.com"
+  bookingId: ""
+  wrongTypeBookingId: ""
+  existingBookingId: ""
+  token: ""

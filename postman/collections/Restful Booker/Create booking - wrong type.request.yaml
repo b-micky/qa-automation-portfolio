@@ -1,0 +1,53 @@
+$kind: http-request
+url: "{{baseUrl}}/booking"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstname\": \"QAPortfolio\",\r
+
+    \    \"lastname\": \"Tester\",\r
+
+    \    \"totalprice\": \"expensive\",\r
+
+    \    \"depositpaid\": true,\r
+
+    \    \"bookingdates\": {\r
+
+    \        \"checkin\": \"2027-01-10\",\r
+
+    \        \"checkout\": \"2027-01-12\"\r
+
+    \    },\r
+
+    \    \"additionalneeds\": \"Breakfast\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Create booking with wrong data type returns 200 (API quirk)\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      const body = pm.response.json();\r
+
+      pm.collectionVariables.set(\"wrongTypeBookingId\", body.bookingid);\r
+
+      \r
+
+      pm.test(\"total price is null\", () => {\r
+
+      \    const body = pm.response.json();\r
+
+      \    pm.expect(body.booking.totalprice).to.be.eql(null);\r
+
+      });"
+    language: text/javascript
+order: 10000

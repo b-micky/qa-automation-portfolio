@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/booking/{{bookingId}}"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Get created booking returns 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"lastname is Tester\", () => {\r
+
+      \    const body = pm.response.json();\r
+
+      \    pm.expect(body.lastname).to.be.eql(\"Tester\");\r
+
+      });"
+    language: text/javascript
+order: 6000

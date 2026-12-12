@@ -1,0 +1,50 @@
+$kind: http-request
+url: "{{baseUrl}}/booking/{{bookingId}}"
+method: PUT
+headers:
+  - key: Accept
+    value: application/json
+    disabled: false
+  - key: Cookie
+    value: token={{token}}
+    disabled: true
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstname\": \"QAPortfolio\",\r
+
+    \    \"lastname\": \"Tester\",\r
+
+    \    \"totalprice\": 200,\r
+
+    \    \"depositpaid\": true,\r
+
+    \    \"bookingdates\": {\r
+
+    \        \"checkin\": \"2027-01-10\",\r
+
+    \        \"checkout\": \"2027-01-12\"\r
+
+    \    },\r
+
+    \    \"additionalneeds\": \"Late checkout\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Update with no token returns 403 (API quirk)\", () => {\r
+
+      \    pm.response.to.have.status(403);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Forbidden is returned\", () => {\r
+
+      \    pm.expect(pm.response.text()).to.eql(\"Forbidden\");\r
+
+      });"
+    language: text/javascript
+order: 8000
