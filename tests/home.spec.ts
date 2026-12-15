@@ -14,6 +14,13 @@ test('has title', async ({ page }) => {
   await expect(page).toHaveTitle(/Restful-booker-platform demo/);
 });
 
+test('Header navigation: Admin link redirects user to admin page', async ({ page, isMobile }) => {
+// Expect the Admin link the Header to bring the user to the admin page. Skip if mobile, Header collapses into hamburger menu on mobile
+  test.skip(isMobile, 'Header is only available on desktop');
+  await page.getByRole('link', { name: 'Admin',  exact: true }).click();
+  await expect(page).toHaveURL('https://automationintesting.online/admin');
+});
+
 test('has Our Rooms heading', async ({ page }) => {
   // Expect "Our Rooms" heading.
   await expect(page.getByRole('heading', { name: 'Our Rooms' })).toBeVisible();

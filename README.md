@@ -14,12 +14,13 @@ A personal portfolio project including a suite of UI and API tests using Playwri
 
 ## What is tested
 UI tests:
-- Landing page: Has a title
-- Landing page: "Our Rooms" heading exists
-- Contact Form: Has a Name field
-- Contact Form: Errors are displayed if user submits without required fields
-- Booking Form: Happy path booking (selects dates, selects first available room, completes a booking)
-- All five UI tests run in all four browser projects.
+- Landing page: Has a title (runs in all four browser projects)
+- Landing page: "Our Rooms" heading exists (runs in all four browser projects)
+- Landing page: Admin Header link navigates user to Admin page (skipped for mobile browser because the header collapses into a hamburger menu)
+- Contact Form: Has a Name field (runs in all four browser projects)
+- Contact Form: Errors are displayed if user submits without required fields (runs in all four browser projects)
+- Booking Form: Happy path booking (selects dates, selects first available room, completes a booking) (runs in all four browser projects)
+
 
 API tests:
 - Auth: Token creation and authentication
@@ -35,7 +36,7 @@ UI:
 - Bad input on the Booking Form
 - A successful Contact Form submission
 - Navigation links in the Footer
-- Navigation links in the Header
+- Header links other than Admin, and header navigation on mobile
 
 API:
 - PATCH
@@ -68,7 +69,7 @@ npm ci
 ```
 npx playwright install --with-deps
 ```
-6. Run the UI tests in all four browsers (desktop Chrome (chromium), desktop Firefox (firefox), desktop Safari (webkit), and mobile Chrome (chromium with mobile viewport))
+6. Run the UI tests in all four browser projects (the Admin link test is skipped on mobile)
 ```
 npx playwright test
 ```
@@ -76,7 +77,7 @@ npx playwright test
 ```
 npm run test:api
 ```
-The tests call live public sites, so they need an internet connection every time they run, not just during setup
+The tests call live public sites, so they need an internet connection every time they run, not just during setup.
 
 ## CI
 
