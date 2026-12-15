@@ -1,13 +1,8 @@
 $kind: http-request
-url: "{{baseUrl}}/booking/{{bookingId}}?"
+url: "{{baseUrl}}/booking/{{bookingId}}"
 method: GET
 headers:
   Accept: application/json
-queryParams:
-  - key: ""
-    value: null
-    disabled: false
-    description: ""
 scripts:
   - type: afterResponse
     code: "pm.test(\"Get deleted booking returns 404\", () => {\r
