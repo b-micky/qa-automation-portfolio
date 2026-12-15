@@ -5,8 +5,8 @@ import { randomStay } from '../utils/dates';
 
 let homePage: HomePage;
 test.beforeEach(async ({ page }) => {
-    homePage = new HomePage(page);
-    await homePage.goto();
+  homePage = new HomePage(page);
+  await homePage.goto();
 });
 
 test('has title', async ({ page }) => {
@@ -19,15 +19,15 @@ test('has Our Rooms heading', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Our Rooms' })).toBeVisible();
 });
 
-test('Contact Form has Name field', async ({ page }) => {
-    const contactSection = homePage.contactForm;
-    const nameField = contactSection.getByTestId('ContactName');
+test('Contact Form has Name field', async () => {
+  const contactSection = homePage.contactForm;
+  const nameField = contactSection.getByTestId('ContactName');
   // Expect Contact Form has a "Name" field.
   await expect(nameField).toBeVisible();
   await expect(nameField).toBeEditable();
 });
 
-test('shows required-field errors on empty submit', async ({ page }) => {
+test('shows required-field errors on empty submit', async () => {
     const contactSection = homePage.contactForm;
   // Click Submit without inputting data into any fields.
   await contactSection.getByRole('button', { name: 'Submit' }).click();
@@ -46,9 +46,9 @@ test('booking happy path', async ({ page }, testInfo) => {
   const { checkin, checkout } = randomStay(minDays, maxDays, nights);
 
 //Select the check in and check out dates
-    await homePage.enterDates(checkin, checkout);
-    await expect(homePage.checkinInput).toHaveValue(checkin);
-    await expect(homePage.checkoutInput).toHaveValue(checkout);
+  await homePage.enterDates(checkin, checkout);
+  await expect(homePage.checkinInput).toHaveValue(checkin);
+  await expect(homePage.checkoutInput).toHaveValue(checkout);
 
 //Check availability for the selected dates then select whichever room is first available
   const roomsSection = homePage.roomsSection;
