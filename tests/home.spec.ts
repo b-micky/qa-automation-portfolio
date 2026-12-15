@@ -39,10 +39,13 @@ test('shows required-field errors on empty submit', async () => {
 });
 
 test('booking happy path', async ({ page }, testInfo) => {
-// Calculate a random future check in date between 30 and 700 days in the future, then a check out date 3 days later
+// Calculate a random future check in date at least 30 days in the future and set a check out date a set number of days (nights) later. Each worker gets its own 60-day band, starting 30 days ahead. The config sets worker count at 1 on CI, and for local runs depends on your CPU.
   const nights = 3;
-  const minDays = (30 + testInfo.parallelIndex * 60);
-  const maxDays = (minDays + 59 - nights);
+  const firstBandStartDay = 30;
+  const bandSizeDays = 60;
+  const lastDayOffset = bandSizeDays - 1;
+  const minDays = (firstBandStartDay + testInfo.parallelIndex * bandSizeDays);
+  const maxDays = (minDays + lastDayOffset - nights);
   const { checkin, checkout } = randomStay(minDays, maxDays, nights);
 
 //Select the check in and check out dates
